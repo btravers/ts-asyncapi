@@ -4,6 +4,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
 
 /**
  * Redis-specific contract options
+ * Note: 'channel' property is inherited from base ContractOptions
  */
 export interface RedisContractOptions<TValidator extends Validator = Validator>
   extends Omit<ContractOptions<TValidator>, 'protocol' | 'operationType'> {

@@ -1,21 +1,31 @@
 import { BaseValidator, ValidationResult, ValidationError } from '../core/validator';
 
 /**
+ * Joi schema interface
+ */
+interface JoiSchema {
+  validate(data: unknown, options?: { abortEarly: boolean }): {
+    error?: { details: Array<{ path: Array<string | number>; message: string; type: string }> };
+    value: unknown;
+  };
+  describe?(): object;
+}
+
+/**
  * Joi validator adapter
  * Requires joi to be installed as a peer dependency
  */
-export class JoiValidator<T = unknown> extends BaseValidator<unknown> {
-  constructor(schema: unknown) {
+export class JoiValidator<T = unknown> extends BaseValidator<JoiSchema> {
+  constructor(schema: JoiSchema) {
     super(schema);
   }
 
   validate(data: unknown): ValidationResult {
     try {
-      const joiSchema = this.schema as any;
-      const result = joiSchema.validate(data, { abortEarly: false });
+      const result = this.schema.validate(data, { abortEarly: false });
 
       if (result.error) {
-        const errors: ValidationError[] = result.error.details.map((detail: any) => ({
+        const errors: ValidationError[] = result.error.details.map((detail) => ({
           path: detail.path,
           message: detail.message,
           code: detail.type,
@@ -45,8 +55,7 @@ export class JoiValidator<T = unknown> extends BaseValidator<unknown> {
   }
 
   parse(data: unknown): T {
-    const joiSchema = this.schema as any;
-    const result = joiSchema.validate(data);
+    const result = this.schema.validate(data);
 
     if (result.error) {
       throw result.error;
@@ -56,11 +65,9 @@ export class JoiValidator<T = unknown> extends BaseValidator<unknown> {
   }
 
   toJsonSchema(): object {
-    const joiSchema = this.schema as any;
-    
     // Joi has some support for JSON Schema via describe()
-    if (typeof joiSchema.describe === 'function') {
-      return joiSchema.describe();
+    if (typeof this.schema.describe === 'function') {
+      return this.schema.describe();
     }
 
     throw new Error('Unable to convert Joi schema to JSON Schema');
@@ -71,5 +78,5 @@ export class JoiValidator<T = unknown> extends BaseValidator<unknown> {
  * Create a Joi validator
  */
 export function joiValidator<T = unknown>(schema: unknown): JoiValidator<T> {
-  return new JoiValidator<T>(schema);
+  return new JoiValidator<T>(schema as JoiSchema);
 }

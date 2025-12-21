@@ -1,19 +1,25 @@
 import { BaseValidator, ValidationResult, ValidationError } from '../core/validator';
 
 /**
+ * Zod schema interface
+ */
+interface ZodSchema {
+  safeParse(data: unknown): { success: true; data: unknown } | { success: false; error: { errors: Array<{ path: Array<string | number>; message: string; code: string }> } };
+  parse(data: unknown): unknown;
+}
+
+/**
  * Zod validator adapter
  * Requires zod to be installed as a peer dependency
  */
-export class ZodValidator<T = unknown> extends BaseValidator<unknown> {
-  constructor(schema: unknown) {
+export class ZodValidator<T = unknown> extends BaseValidator<ZodSchema> {
+  constructor(schema: ZodSchema) {
     super(schema);
   }
 
   validate(data: unknown): ValidationResult {
     try {
-      // Type assertion for Zod schema
-      const zodSchema = this.schema as any;
-      const result = zodSchema.safeParse(data);
+      const result = this.schema.safeParse(data);
 
       if (result.success) {
         return {
@@ -21,7 +27,7 @@ export class ZodValidator<T = unknown> extends BaseValidator<unknown> {
           data: result.data,
         };
       } else {
-        const errors: ValidationError[] = result.error.errors.map((err: any) => ({
+        const errors: ValidationError[] = result.error.errors.map((err) => ({
           path: err.path,
           message: err.message,
           code: err.code,
@@ -46,8 +52,7 @@ export class ZodValidator<T = unknown> extends BaseValidator<unknown> {
   }
 
   parse(data: unknown): T {
-    const zodSchema = this.schema as any;
-    return zodSchema.parse(data) as T;
+    return this.schema.parse(data) as T;
   }
 
   toJsonSchema(): object {
@@ -61,5 +66,5 @@ export class ZodValidator<T = unknown> extends BaseValidator<unknown> {
  * Create a Zod validator
  */
 export function zodValidator<T = unknown>(schema: unknown): ZodValidator<T> {
-  return new ZodValidator<T>(schema);
+  return new ZodValidator<T>(schema as ZodSchema);
 }

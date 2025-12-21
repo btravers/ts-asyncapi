@@ -132,8 +132,13 @@ export class AsyncApiBuilder {
     if (contract.validator.toJsonSchema) {
       try {
         return contract.validator.toJsonSchema();
-      } catch {
+      } catch (error) {
         // If JSON Schema conversion fails, return a generic object schema
+        // This is expected for validators that don't support JSON Schema conversion
+        console.warn(
+          `Failed to convert validator to JSON Schema for channel '${contract.metadata.channel}':`,
+          error instanceof Error ? error.message : 'Unknown error',
+        );
         return { type: 'object' };
       }
     }
