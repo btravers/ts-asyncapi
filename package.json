@@ -1,7 +1,7 @@
 {
   "name": "@ts-asyncapi/root",
   "private": true,
-  "description": "Type-safe AsyncAPI tooling (monorepo scaffold)",
+  "description": "Type-safe AsyncAPI contracts for TypeScript across multiple transports (AMQP, Kafka, SQS/SNS, MQTT, BullMQ, and more)",
   "type": "module",
   "scripts": {
     "build": "turbo run build",

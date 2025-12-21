@@ -1,0 +1,13 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "ignoreExportsUsedInFile": true,
+  "workspaces": {
+    "tools/*": {
+      "entry": ["*.json"]
+    },
+    "website": {
+      "entry": ["docs/.vitepress/config.ts"]
+    }
+  },
+  "ignore": ["coverage/**", "**/dist/**"]
+}
