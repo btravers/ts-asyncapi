@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * BullMQ-specific contract options
  */
 export interface BullMqContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel' | 'operationType'> {
   queueName: string;
   jobName?: string;
 }

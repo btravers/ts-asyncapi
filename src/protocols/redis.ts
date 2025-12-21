@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * Redis-specific contract options
  */
 export interface RedisContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'operationType'> {
   pattern?: string;
 }
 

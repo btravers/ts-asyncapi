@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * MQTT-specific contract options
  */
 export interface MqttContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel' | 'operationType'> {
   topic: string;
   qos?: 0 | 1 | 2;
   retain?: boolean;

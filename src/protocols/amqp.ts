@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * AMQP-specific contract options
  */
 export interface AmqpContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'operationType'> {
   exchange?: string;
   routingKey?: string;
   queue?: string;

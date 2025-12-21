@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * HTTP Callback-specific contract options
  */
 export interface HttpCallbackContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel' | 'operationType'> {
   url: string;
   method?: 'POST' | 'PUT' | 'PATCH';
   headers?: Record<string, string>;

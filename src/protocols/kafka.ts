@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * Kafka-specific contract options
  */
 export interface KafkaContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'channel' | 'operationType'> {
   topic: string;
   partitionKey?: string;
   groupId?: string;

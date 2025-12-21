@@ -6,7 +6,7 @@ import { createContract, Contract, ContractOptions } from '../core/contract';
  * SNS/SQS-specific contract options
  */
 export interface SnsSqsContractOptions<TValidator extends Validator = Validator>
-  extends Omit<ContractOptions<TValidator>, 'protocol'> {
+  extends Omit<ContractOptions<TValidator>, 'protocol' | 'operationType'> {
   topicArn?: string;
   queueUrl?: string;
   queueArn?: string;
