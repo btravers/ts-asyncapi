@@ -27,7 +27,6 @@
     "oxfmt": "catalog:",
     "oxlint": "catalog:",
     "sort-package-json": "catalog:",
-    "tsx": "catalog:",
     "turbo": "catalog:",
     "typescript": "catalog:"
   },
