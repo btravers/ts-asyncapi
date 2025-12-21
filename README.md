@@ -1,6 +1,16 @@
 # ts-asyncapi
 
-Type-safe tooling for AsyncAPI specifications.
+**Type-safe AsyncAPI contracts for TypeScript**
+
+Bring first-class AsyncAPI support to TypeScript, inspired by [oRPC](https://github.com/unnoq/orpc) for REST/OpenAPI. Continuing the work of [amqp-contract](https://github.com/btravers/amqp-contract), ts-asyncapi provides end-to-end type safety and automatic validation across multiple async transports.
+
+## Features
+
+- ✅ **End-to-end type safety** — From contract to publisher and consumer
+- ✅ **AsyncAPI generation** — Generate AsyncAPI 3.0 specs from TypeScript contracts
+- ✅ **Multi-transport support** — AMQP/RabbitMQ, Kafka, SQS/SNS, MQTT, BullMQ, async HTTP callbacks, and more
+- ✅ **Better DX** — Autocomplete, refactoring support, inline documentation
+- 🚧 **Under active development** — Libraries and docs coming soon
 
 ## Quick Start
 
@@ -71,9 +81,9 @@ Git hooks (lefthook) run format/lint/sort checks on commit. Commit messages must
 
 ### CI/CD
 
-- **CI Workflow**: Runs on push/PR to master; jobs for format, lint, typecheck, test, integration test, build, and knip
-- **Release**: Auto-publishes on master after successful CI using changesets
-- **Website**: Auto-deploys to GitHub Pages on push to master
+- **CI Workflow**: Runs on all branches; jobs for format, lint, typecheck, test, integration test, build, and knip
+- **Release**: Auto-publishes on main after successful CI using changesets
+- **Website**: Auto-deploys to GitHub Pages on push to main
 
 ## License
 
