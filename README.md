@@ -6,10 +6,10 @@ Bring first-class AsyncAPI support to TypeScript, inspired by [oRPC](https://git
 
 ## Features
 
-- ✅ **End-to-end type safety** — From contract to publisher and consumer
-- ✅ **AsyncAPI generation** — Generate AsyncAPI 3.0 specs from TypeScript contracts
-- ✅ **Multi-transport support** — AMQP/RabbitMQ, Kafka, SQS/SNS, MQTT, BullMQ, async HTTP callbacks, and more
-- ✅ **Better DX** — Autocomplete, refactoring support, inline documentation
+- 🚧 **End-to-end type safety** — From contract to publisher and consumer
+- 🚧 **AsyncAPI generation** — Generate AsyncAPI 3.0 specs from TypeScript contracts
+- 🚧 **Multi-transport support** — AMQP/RabbitMQ, Kafka, SQS/SNS, MQTT, BullMQ, async HTTP callbacks, and more
+- 🚧 **Better DX** — Autocomplete, refactoring support, inline documentation
 - 🚧 **Under active development** — Libraries and docs coming soon
 
 ## Quick Start
