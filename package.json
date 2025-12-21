@@ -1,0 +1,35 @@
+{
+  "name": "@ts-asyncapi/root",
+  "private": true,
+  "description": "Type-safe AsyncAPI tooling (monorepo scaffold)",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "changeset": "changeset",
+    "dev": "turbo run dev",
+    "format": "turbo run format",
+    "knip": "knip",
+    "lint": "turbo run lint",
+    "prepare": "lefthook install",
+    "release": "pnpm build && changeset publish",
+    "sort-package-json": "sort-package-json \"**/package.json\" \"!**/node_modules/**\"",
+    "test": "turbo run test",
+    "test:integration": "turbo run test:integration",
+    "typecheck": "turbo run typecheck",
+    "version": "changeset version"
+  },
+  "devDependencies": {
+    "@changesets/cli": "catalog:",
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "knip": "catalog:",
+    "lefthook": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:",
+    "sort-package-json": "catalog:",
+    "tsx": "catalog:",
+    "turbo": "catalog:",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@10.26.1"
+}
