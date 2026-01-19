@@ -19,7 +19,7 @@ catalog:
   turbo: 2.7.1
   typescript: 5.9.3
   vitepress: 1.6.4
-  vitest: 4.0.16
+  vitest: 4.0.17
   zod: 4.2.1
 
 strictPeerDependencies: false
